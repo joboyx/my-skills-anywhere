@@ -1,9 +1,9 @@
 ---
-name: verify
-description: Drives a real Claude Code session with this repo's copy of my-skills-anywhere loaded, the way a user types, through tmux, and saves a screen capture per scenario with a pass or fail result. Use after a behaviour change, before a release, or when asked to prove the mid-message menu works.
+name: myskillsanywhere-verify
+description: Drives a real Claude Code session with this repo's copy of my-skills-anywhere loaded, the way a user types, through tmux, and saves a screen capture per scenario with a pass or fail result. Use after a behaviour change, before its merge (every merge is a release), or when asked to prove the mid-message menu works.
 ---
 
-# verify
+# myskillsanywhere-verify
 
 Start `claude --plugin-dir <repo>` in a detached tmux session inside a scratch project that holds two made-up skills. Type into the prompt without pressing Enter, read the screen with `tmux capture-pane -p`, and save each capture as proof.
 
@@ -90,3 +90,7 @@ End with this table. Give the proof file as the full path under `$OUT`.
 | 3 | Start of input         | pass/fail | `$OUT/03-start.txt` |
 
 Under the table, quote the prompt and menu lines from the capture of each failed scenario.
+
+## Learned gotchas
+
+When a step in this skill fails or misleads and you verify the fix in the same session, add one dated line here: the symptom, then the fix. When gotchas collect around one cause, fix the cause in the tool and delete them.
