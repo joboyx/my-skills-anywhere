@@ -68,7 +68,7 @@ jobs:
         if: steps.tag.outputs.version != ''
         env:
           TAG: ${{ steps.tag.outputs.tag }}
-          NOTES: ${{ runner.temp }}/release-notes.md
+          RELEASE_NOTES_FILE: ${{ runner.temp }}/release-notes.md
         run: |
           set -euo pipefail
           # Earlier releases exist, so the previous tag is always found.
@@ -77,8 +77,8 @@ jobs:
           prev=$(git describe --tags --abbrev=0 --match 'my-skills-anywhere--v*' "${TAG}^")
           echo "notes: ${prev}..${TAG}"
           git log --no-merges --pretty='- %s' "${prev}..${TAG}" \
-            | awk '!/^- chore\(release\):/' >"$NOTES"
-          cat "$NOTES"
+            | awk '!/^- chore\(release\):/' >"$RELEASE_NOTES_FILE"
+          cat "$RELEASE_NOTES_FILE"
 
       - name: Push main and the tag
         if: steps.tag.outputs.version != ''
@@ -98,7 +98,7 @@ jobs:
         env:
           TAG: ${{ steps.tag.outputs.tag }}
           VERSION: ${{ steps.tag.outputs.version }}
-          NOTES: ${{ runner.temp }}/release-notes.md
+          RELEASE_NOTES_FILE: ${{ runner.temp }}/release-notes.md
         run: |
           gh release create "$TAG" --verify-tag --latest \
-            --title "my-skills-anywhere ${VERSION}" --notes-file "$NOTES"
+            --title "my-skills-anywhere ${VERSION}" --notes-file "$RELEASE_NOTES_FILE"
