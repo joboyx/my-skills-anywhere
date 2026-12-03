@@ -24,12 +24,10 @@
 # commits since the previous tag.
 name: release
 
+# No concurrency group here: the only caller runs in a main run of ci.yml,
+# whose group lets one main run go at a time and never cancels it.
 on:
   workflow_call:
-
-concurrency:
-  group: release
-  cancel-in-progress: false
 
 jobs:
   release:
@@ -73,17 +71,13 @@ jobs:
           NOTES: ${{ runner.temp }}/release-notes.md
         run: |
           set -euo pipefail
-          # awk (not grep or head) reads all its input and always exits 0, so
-          # no SIGPIPE or no-match status fails the pipeline.
-          if prev=$(git describe --tags --abbrev=0 --match 'my-skills-anywhere--v*' "${TAG}^" 2>/dev/null); then
-            echo "notes: ${prev}..${TAG}"
-            git log --no-merges --pretty='- %s' "${prev}..${TAG}" \
-              | awk '!/^- chore\(release\):/' >"$NOTES"
-          else
-            echo "notes: first release, at most 50 lines"
-            git log --no-merges --pretty='- %s' "${TAG}" \
-              | awk '!/^- chore\(release\):/' | awk 'NR <= 50' >"$NOTES"
-          fi
+          # Earlier releases exist, so the previous tag is always found.
+          # awk (not grep) always exits 0, so a no-match status does not fail
+          # the pipeline.
+          prev=$(git describe --tags --abbrev=0 --match 'my-skills-anywhere--v*' "${TAG}^")
+          echo "notes: ${prev}..${TAG}"
+          git log --no-merges --pretty='- %s' "${prev}..${TAG}" \
+            | awk '!/^- chore\(release\):/' >"$NOTES"
           cat "$NOTES"
 
       - name: Push main and the tag
