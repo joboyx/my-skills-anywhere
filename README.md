@@ -4,12 +4,29 @@
 
 <h1 align="center">my-skills-anywhere</h1>
 
-<p align="center">A Claude Code mod that opens the menu of your own skills when you type <code>/</code> in the middle of a message.</p>
+<p align="center"><strong>Your skills, wherever the slash lands.</strong></p>
+
+<p align="center">A Claude Code mod that opens the menu of your own skills and slash commands when you type <code>/</code> in the middle of a message, with fuzzy matching and Tab to complete.</p>
 
 <p align="center">
+  <a href="https://github.com/joboyx/my-skills-anywhere/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/joboyx/my-skills-anywhere/ci.yml?branch=main&amp;label=CI" alt="CI status"></a>
+  <a href="https://github.com/joboyx/my-skills-anywhere/releases/latest"><img src="https://img.shields.io/github/v/release/joboyx/my-skills-anywhere?label=release&amp;display_name=release" alt="Latest release"></a>
+  <a href="https://github.com/anthropics/claude-code/issues/95268"><img src="https://img.shields.io/github/issues/detail/state/anthropics/claude-code/95268?label=upstream%20bug%20%2395268&amp;color=e3b341" alt="State of upstream bug #95268"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
-  <a href="https://code.claude.com/docs/en/plugins"><img src="https://img.shields.io/badge/Claude%20Code-plugin-d97757.svg" alt="Claude Code plugin"></a>
-  <a href="https://github.com/anthropics/claude-code/issues/95268"><img src="https://img.shields.io/badge/upstream%20bug-%2395268%20open-e3b341.svg" alt="Upstream bug #95268 open"></a>
+</p>
+
+<p align="center">
+  <a href="https://code.claude.com/docs/en/plugins"><img src="https://img.shields.io/badge/Claude%20Code-plugin-d97757.svg?logo=claude&amp;logoColor=white" alt="Claude Code plugin"></a>
+  <a href="#requirements"><img src="https://img.shields.io/badge/Claude%20Code-2.1.312%2B-d97757.svg" alt="Requires Claude Code 2.1.312 or later"></a>
+  <a href="#features"><img src="https://img.shields.io/badge/Claude%20Code%20binary-not%20patched-2ea44f.svg" alt="Claude Code binary: not patched"></a>
+</p>
+
+<p align="center">
+  <a href="#install"><strong>Install</strong></a> ·
+  <a href="#features">Features</a> ·
+  <a href="#the-problem">The problem</a> ·
+  <a href="#usage">Usage</a> ·
+  <a href="#faq">FAQ</a>
 </p>
 
 ![The Claude Code prompt with the text "fix the flaky test, then /notes". Above the prompt box, a menu lists /meeting-notes and /release-notes with their descriptions.](docs/images/menu.png)
@@ -46,7 +63,7 @@ If you want a fix in Claude Code itself, add a 👍 to [#95268](https://github.c
 
 ## Limits
 
-- Skills from plugins are not listed in 0.1.0. The mod API cannot tell a plugin skill from a plugin command, and a plugin command does nothing in the middle of a message.
+- Skills from plugins are not listed. The mod API cannot tell a plugin skill from a plugin command, and a plugin command does nothing in the middle of a message.
 - The rows show without a highlight marker, but Tab takes the first row.
 - Tested in the terminal only.
 
@@ -98,6 +115,24 @@ There is nothing to configure. Type a message, then `/` and part of a skill name
 
 Press Tab to take the first row, or keep typing to narrow the menu.
 
+## FAQ
+
+### Why does the Claude Code slash command menu not open in the middle of a message?
+
+In the terminal, Claude Code opens the menu only when `/` is the first character of the input. This is an open bug, [#95268](https://github.com/anthropics/claude-code/issues/95268). See [The problem](#the-problem).
+
+### How do I use a Claude Code skill in the middle of a prompt?
+
+Install this mod, then type `/` and part of the skill name after your other text, such as `fix the flaky test, then /notes`. Press Tab to take the first row. The skill runs as a skill mention when you send the message.
+
+### Does it list built-in commands and plugin skills?
+
+No. Built-in commands such as `/compact` do nothing in the middle of a message, so the menu leaves them out. Plugin skills are not listed either; see [Limits](#limits).
+
+### Does it break when Claude Code updates?
+
+It is built to survive updates: the mod uses the public mod API (the `prompt.autocomplete` hook and `$.command.list()`) and does not patch the Claude Code binary.
+
 ## Develop and test
 
 | Task                         | Command                                  |
@@ -111,3 +146,5 @@ See [AGENTS.md](AGENTS.md) for the layout and the release steps.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+<p align="center">If my-skills-anywhere saves you a skill name lookup, a star on GitHub helps other people find it.</p>
