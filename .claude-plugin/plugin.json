@@ -1,7 +1,7 @@
 {
   "name": "my-skills-anywhere",
   "displayName": "my-skills-anywhere",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "description": "Suggests your own skills and commands when you type / in the middle of a message, not only at the start.",
   "author": {
     "name": "Joboy Jordan"
